@@ -20,14 +20,14 @@ export type UserAction =
 export const initialState: UserState = {
   user: null,
   token: localStorage.getItem("token"),
-  loading: true, 
+  loading: true,
   error: null,
 };
 
 export const userReducer = (state: UserState, action: UserAction): UserState => {
   switch (action.type) {
     case "FETCH_USER_START":
-    case "LOGIN_START": 
+    case "LOGIN_START":
       return { ...state, loading: true, error: null };
 
     case "LOGIN_SUCCESS":

@@ -8,9 +8,9 @@ export interface User {
   created_at: string;
 }
 
-export interface CreateUserAdmin{
-name: string;
-email: string;
-password: string;
-role: string;
+export interface CreateUserAdmin {
+  name: string;
+  email: string;
+  password: string;
+  role: string;
 }

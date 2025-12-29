@@ -11,7 +11,7 @@ const TicketIdServer = async (id: number): Promise<Ticket> => {
         }
         throw error;
     }
-  
+
 
 }
 export default TicketIdServer;

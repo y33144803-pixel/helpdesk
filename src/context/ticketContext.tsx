@@ -4,7 +4,7 @@ import type { Ticket, TicketCreate } from "../types/ticket";
 
 
 
-export interface TicketState{
+export interface TicketState {
   tickets: Ticket[];
   selectedTicket: Ticket | null;
   loading: boolean;
@@ -66,13 +66,13 @@ export const ticketsReducer = (state: TicketState, action: TicketAction): Ticket
   }
 }
 
-export interface TicketContextType{
-  state:TicketState;
-  dispatch:React.Dispatch<TicketAction>;
+export interface TicketContextType {
+  state: TicketState;
+  dispatch: React.Dispatch<TicketAction>;
   fetchTickets: () => Promise<void>;
   fetchTicketById: (id: string) => Promise<void>;
   createTicket: (ticketData: TicketCreate) => Promise<void>;
   updateTicket: (id: string, updateData: Partial<Ticket>) => Promise<void>;
 }
 
-export const TicketContext=React.createContext<TicketContextType | undefined>(undefined);
+export const TicketContext = React.createContext<TicketContextType | undefined>(undefined);

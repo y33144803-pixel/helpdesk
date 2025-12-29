@@ -9,7 +9,6 @@ import {
     Paper,
 } from '@mui/material';
 import ReceiptIcon from '@mui/icons-material/Receipt';
-// import AssignmentIcon from '@mui/icons-material/Assignment';
 
 const Agent = () => {
     const { state } = useUserContext();
@@ -22,12 +21,6 @@ const Agent = () => {
             icon: ReceiptIcon,
             action: () => navigate('/tickets'),
         },
-        // {
-        //     title: 'עדכן טיקט',
-        //     description: 'שנה את הסטטוס או הוסף תגובות',
-        //     icon: AssignmentIcon,
-        //     action: () => navigate('/tickets'),
-        // },
     ];
 
     return (

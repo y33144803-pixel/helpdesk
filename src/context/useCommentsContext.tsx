@@ -5,10 +5,10 @@ import type { CommentsContextType } from "./commentsContext.tsx";
 
 const useCommentsContext = (): CommentsContextType => {
   const context = useContext(CommentsContext);
-    if (!context) {
+  if (!context) {
     throw new Error("useCommentsContext must be used within a CommentsProvider");
   }
-    return context;
+  return context;
 };
 
 export default useCommentsContext;

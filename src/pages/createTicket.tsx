@@ -72,7 +72,6 @@ const CreateTicket = () => {
                             onChange={(e) => setSubject(e.target.value)}
                             required
                             fullWidth
-                            // InputLabelProps={{ sx: { right: 0, left: 'auto' } }}
                             dir="rtl"
                         />
                         <TextField
@@ -84,7 +83,6 @@ const CreateTicket = () => {
                             fullWidth
                             multiline
                             rows={6}
-                            // InputLabelProps={{ sx: { right: 0, left: 'auto' } }}
                             dir="rtl"
                         />
                         <Button
@@ -104,14 +102,3 @@ const CreateTicket = () => {
 };
 
 export default CreateTicket;
-
-
-
-
-
-
-
-
-
-
-

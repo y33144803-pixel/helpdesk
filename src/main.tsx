@@ -7,7 +7,7 @@ import TicketProvider from './context/ticketProvider.tsx';
 import CommentsProvider from './context/commentsProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
-   <UserProvider>
+  <UserProvider>
     <TicketProvider>
       <CommentsProvider>
         <BrowserRouter>

@@ -5,10 +5,10 @@ import type { TicketContextType } from "./ticketContext";
 
 const useTicketContext = (): TicketContextType => {
   const context = useContext(TicketContext);
-    if (!context) {
+  if (!context) {
     throw new Error("useTicketContext must be used within a TicketProvider");
   }
-    return context;
+  return context;
 };
 
 export default useTicketContext;

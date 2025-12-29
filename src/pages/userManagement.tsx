@@ -58,7 +58,7 @@ const AdminUsers = () => {
         setError(null);
         const data = await UsersServer();
         setUsers(data);
-      } catch  {
+      } catch {
         setError('Failed to load users');
       } finally {
         setLoading(false);
@@ -135,13 +135,6 @@ const AdminUsers = () => {
           <Paper sx={{ p: 4, mb: 3, backgroundColor: 'rgba(255, 255, 255, 0.95)' }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                {/* <Button
-                  variant="outlined"
-                  onClick={() => navigate('/admin/dashboard')}
-                  sx={{ color: '#f5576c', borderColor: '#f5576c' }}
-                >
-                  ← חזור
-                </Button> */}
                 <Typography variant="h4" component="h1" sx={{ color: '#f5576c', fontWeight: 'bold' }}>
                   ניהול משתמשים
                 </Typography>

@@ -18,7 +18,7 @@ interface CommentsProps {
 }
 
 const Comments = ({ comments }: CommentsProps) => {
-    comments=Array.isArray(comments)?comments:[];
+    comments = Array.isArray(comments) ? comments : [];
     if (comments.length === 0) {
         return (
             <Box sx={{ textAlign: 'center', py: 3 }}>

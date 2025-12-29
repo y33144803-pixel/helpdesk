@@ -3,13 +3,13 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1976d2', // A professional blue
+      main: '#1976d2',
     },
     secondary: {
-      main: '#dc004e', // A contrasting pink/red for accents
+      main: '#dc004e',
     },
     background: {
-      default: '#f4f6f8', // A very light grey background
+      default: '#f4f6f8',
       paper: '#ffffff',
     },
   },
@@ -43,11 +43,11 @@ const theme = createTheme({
       },
     },
     MuiPaper: {
-        styleOverrides: {
-            root: {
-                borderRadius: 12,
-            }
+      styleOverrides: {
+        root: {
+          borderRadius: 12,
         }
+      }
     }
   },
 });

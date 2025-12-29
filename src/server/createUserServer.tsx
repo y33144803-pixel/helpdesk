@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { User,CreateUserAdmin } from '../types/user';
+import type { User, CreateUserAdmin } from '../types/user';
 
 const API_URL = 'http://localhost:4000';
 

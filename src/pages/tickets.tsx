@@ -94,7 +94,7 @@ const Tickets = () => {
                                 <TableCell align="right">ID</TableCell>
                                 <TableCell align="right">כותרת</TableCell>
                                 <TableCell align="right">סטטוס</TableCell>
-     
+
                             </TableRow>
                         </TableHead>
                         <TableBody>

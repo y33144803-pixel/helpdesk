@@ -13,7 +13,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
                     dispatch({ type: "FETCH_USER_START" });
                     const user = await Auth_meServer();
                     dispatch({ type: "FETCH_USER_SUCCESS", payload: user });
-                } catch{
+                } catch {
                     dispatch({ type: "FETCH_USER_FAILURE", payload: "Session expired" });
                 }
             }

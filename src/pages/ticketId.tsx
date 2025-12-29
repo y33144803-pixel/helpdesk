@@ -142,8 +142,8 @@ const TicketId = () => {
 
                 <Divider sx={{ my: 2 }} />
 
-                {/* {user?.role !== 'admin' && (
-                    <>
+                {user?.role !== 'admin' && (
+                    <Box>
                         <Button
                             variant="outlined"
                             onClick={() => setShowCreateComment(!showCreateComment)}
@@ -151,25 +151,13 @@ const TicketId = () => {
                         >
                             {showCreateComment ? "ביטול" : "הוסף תגובה"}
                         </Button>
-                        {showCreateComment && <CreateComment ticketId={selectedTicket.id}/>}
-                    </>
-                )} */}
-                {user?.role !== 'admin' && (
-    <Box>
-        <Button
-            variant="outlined"
-            onClick={() => setShowCreateComment(!showCreateComment)}
-            sx={{ mb: 2 }}
-        >
-            {showCreateComment ? "ביטול" : "הוסף תגובה"}
-        </Button>
-        {showCreateComment && (
-            <Box key={`comment-form-${selectedTicket.id}`}>
-                <CreateComment ticketId={selectedTicket.id} />
-            </Box>
-        )}
-    </Box>
-)}
+                        {showCreateComment && (
+                            <Box key={`comment-form-${selectedTicket.id}`}>
+                                <CreateComment ticketId={selectedTicket.id} />
+                            </Box>
+                        )}
+                    </Box>
+                )}
             </Paper>
         </Container>
     );

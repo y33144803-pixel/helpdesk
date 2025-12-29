@@ -8,5 +8,5 @@ export interface Comment {
   created_at: string;
 }
 export interface CommentCreate {
-  content:string;
+  content: string;
 }

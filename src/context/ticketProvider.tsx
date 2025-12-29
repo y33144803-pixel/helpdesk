@@ -1,4 +1,4 @@
- import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { TicketContext, ticketsReducer, initialState } from "./ticketContext";
 import type { Ticket, TicketCreate } from "../types/ticket";
 import TicketsServer from "../server/ticketsServer";
@@ -24,7 +24,7 @@ const TicketProvider = ({ children }: { children: React.ReactNode }) => {
         try {
             const ticket = await TicketIdServer(Number(id));
             dispatch({ type: "FETCH_TICKET_SUCCESS", payload: ticket });
-        } catch  {
+        } catch {
             dispatch({ type: "FETCH_TICKET_FAILURE", payload: `Failed to fetch ticket ${id}` });
         }
     }, []);
@@ -34,7 +34,7 @@ const TicketProvider = ({ children }: { children: React.ReactNode }) => {
         try {
             const newTicket = await CreateTicketServer(ticketData);
             dispatch({ type: "CREATE_TICKET_SUCCESS", payload: newTicket });
-        } catch  {
+        } catch {
             dispatch({ type: "CREATE_TICKET_FAILURE", payload: "Failed to create ticket" });
         }
     }, []);

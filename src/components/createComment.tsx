@@ -1,8 +1,5 @@
 import { useState, type FormEvent } from "react";
-// import { useParams } from "react-router-dom";
-// import useCommentsContext from "../context/useCommentsContext";
 import useUserContext from "../context/useUserContext";
-// import type { CommentCreate } from "../types/comment";
 import {
     Box,
     TextField,
@@ -11,18 +8,14 @@ import {
     Alert,
 } from '@mui/material';
 import Swal from 'sweetalert2';
-// import CreateCommentServer from "../server/createCommentServer";
 import useCommentsContext from "../context/useCommentsContext";
-// import CommentsServer from "../server/commentsServer";
 
 interface CreateCommentProps {
     ticketId: number
 }
 
-const CreateComment = ({ticketId}:CreateCommentProps) => {
-    // const { id: ticketId } = useParams<{ id: string }>();
+const CreateComment = ({ ticketId }: CreateCommentProps) => {
     const { state: userState } = useUserContext();
-    // const ticketNum = ticketId ? parseInt(ticketId) : 0;
     const [content, setContent] = useState<string>("");
     const [loading, setLoading] = useState(false);
 
@@ -57,10 +50,8 @@ const CreateComment = ({ticketId}:CreateCommentProps) => {
         }
         try {
             setLoading(true);
-            // const comment: CommentCreate={content}
             await addComment(ticketId, content);
             setContent("");
-            // await CommentsServer(ticketId)
             Swal.fire({
                 icon: 'success',
                 title: 'בוצע בהצלחה',
@@ -110,7 +101,6 @@ const CreateComment = ({ticketId}:CreateCommentProps) => {
                 color="primary"
                 disabled={loading}
             >
-                {/* {loading ? <CircularProgress size={24} /> : 'שלח'} */}
                 {loading ? 'טוען...' : 'שלח'}
             </Button>
         </Box>
