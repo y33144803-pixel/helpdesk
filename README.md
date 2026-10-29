@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Helpdesk Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A role-based helpdesk / support-ticket web app built with React, TypeScript and Vite. Customers open support tickets, agents handle them, and admins manage users and oversee the whole system.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Authentication** – register, log in and persistent sessions via JWT (`/auth/me` restores the session on reload).
+- **Role-based access** – separate dashboards and protected routes for `customer`, `agent` and `admin`.
+- **Tickets** – create tickets (customers), browse the ticket list, view ticket details, and update status, priority and assignee (agents/admins).
+- **Comments** – threaded discussion on each ticket.
+- **User management** – admins can view and create users.
+- **Forms & validation** – React Hook Form with Zod schemas.
+- **UI** – Material UI components, responsive layout, SweetAlert2 notifications, loading and error states.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · React Router · Material UI · React Hook Form · Zod · Axios · SweetAlert2
 
-## Expanding the ESLint configuration
+State is managed with React Context + `useReducer` (user, tickets, comments).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Prerequisites: Node.js 18+ and the Helpdesk API (`helpdesk-api`) running on `http://localhost:4000`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # start the dev server
+npm run build     # type-check and build for production
+npm run preview   # preview the production build
+npm run lint      # run ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Demo Users
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The backend seeds these accounts when the database is empty:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Role     | Email                  | Password   |
+| -------- | ---------------------- | ---------- |
+| Admin    | `admin@example.com`     | `password` |
+| Agent    | `agent@example.com`     | `password` |
+| Customer | `customer1@example.com` | `password` |
+
+## Project Structure
+
 ```
+src/
+├── components/   # Navbar, ProtectedRoute, ticket update form, comments
+├── context/      # Context providers and reducers (user, tickets, comments)
+├── pages/        # Login, register, dashboards, tickets, admin pages
+├── server/       # Axios API wrappers
+└── types/        # Shared TypeScript types
+```
+
+## Notes
+
+- The API base URL (`http://localhost:4000`) is currently hard-coded in `src/server/*`; moving it to a Vite env variable is a planned improvement.
+- Role checks in the client are for UX only – authorization must be enforced by the backend.
